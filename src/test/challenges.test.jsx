@@ -16,6 +16,9 @@ import { shorten } from '../challenges/read-more/shorten'
 import { challenges } from '../challenges/registry'
 import { isSolved, shuffle, slideTile } from '../challenges/sliding-puzzle/puzzle'
 import { initialGame, reducer } from '../challenges/snake/game'
+import { getWinner as getTicTacToeWinner } from '../challenges/tic-tac-toe/board'
+import { runSnippet, snippets } from '../challenges/output-questions/snippets'
+import { settle } from '../lib/runPage'
 import { splitByMatch } from '../challenges/text-highlighter/splitByMatch'
 import { scoreGuess } from '../challenges/word-guess/words'
 
@@ -76,7 +79,32 @@ test('call stack steps end in the order the real code runs', async () => {
   expect(steps).toEqual(['start', 'hello', 'end', 'promise', 'timeout'])
 })
 
+test.each(snippets)('output question: $title', async ({ code, answer }) => {
+  const lines = []
+  runSnippet(code, (line) => lines.push(line))
+  await vi.waitFor(() => expect(lines).toEqual(answer))
+  // Nothing more is printed afterwards
+  await settle()
+  expect(lines).toEqual(answer)
+})
+
+test('a reply can be added to a nested comment', () => {
+  open('nested-comments')
+  fireEvent.click(screen.getAllByRole('button', { name: 'Reply' })[2])
+  fireEvent.change(screen.getByLabelText('Reply to Meera'), { target: { value: 'Thank you' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+  expect(screen.getByText('Thank you')).toBeVisible()
+  expect(screen.getAllByRole('button', { name: /^Hide replies/ })).toHaveLength(3)
+})
+
 describe('logic', () => {
+  test('tic-tac-toe finds rows, columns and diagonals', () => {
+    expect(getTicTacToeWinner([...'XXX', ...Array(6).fill(null)])).toBe('X')
+    expect(getTicTacToeWinner(['O', null, null, 'O', null, null, 'O', null, null])).toBe('O')
+    expect(getTicTacToeWinner([null, null, 'X', null, 'X', null, 'X', null, null])).toBe('X')
+    expect(getTicTacToeWinner([...'XOXXOOOXX'])).toBeNull()
+  })
+
   test('bill shares always add up to the total', () => {
     expect(splitBill(1000, 10, 3)).toEqual({
       total: 110000,

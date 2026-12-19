@@ -1,6 +1,10 @@
 # React Coding Challenge
 
-117 small React, JavaScript and HTML challenges with solutions, for practising the kind of problem asked in machine coding interviews. Choose one in the sidebar to try it, then open the Code tab to read how it works.
+126 small React, JavaScript and HTML interview questions with solutions, for practising machine coding and front-end interviews.
+
+**[Open the live site](https://agawankar.github.io/react-coding-challenge/)**
+
+Choose one in the sidebar to try it, then open the Code tab to read how it works.
 
 The challenges cover UI components, forms, data and lists, custom hooks, HTML, JavaScript questions, interview practice, games and small apps. Each one is self-contained and uses plain inline styles. Most work offline; the few that load live data are listed under [Free API](#free-api).
 

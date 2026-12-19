@@ -1,9 +1,12 @@
 import Shell from '../components/Shell'
+import { SITE_URL } from '../lib/site'
 import './globals.css'
 
 export const metadata = {
-  title: { default: 'React Coding Challenge', template: '%s | React Coding Challenge' },
-  description: 'Small React and JavaScript challenges to practise for machine coding interviews.',
+  metadataBase: new URL(SITE_URL),
+  title: 'React and JavaScript Interview Questions with Solutions',
+  description:
+    'Free React, JavaScript and HTML machine coding interview questions with live demos, solutions and source code.',
 }
 
 const RootLayout = ({ children }) => (

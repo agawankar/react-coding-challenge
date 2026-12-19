@@ -379,6 +379,51 @@ const catalog = {
       "Quick Questions",
       "Short answers to common front-end theory questions.",
     ],
+    [
+      "output-questions",
+      "What Does It Print?",
+      "Guess the output of 12 short pieces of JavaScript.",
+    ],
+    [
+      "react-bugs",
+      "React Bug Hunt",
+      "Find the mistake in eight pieces of React code.",
+    ],
+    [
+      "nested-comments",
+      "Nested Comments",
+      "Reply to any comment, at any depth.",
+    ],
+    [
+      "infinite-scroll",
+      "Infinite Scroll",
+      "Load more as the reader gets near the end.",
+    ],
+    [
+      "tic-tac-toe",
+      "Tic-Tac-Toe",
+      "A two-player game with undo.",
+    ],
+    [
+      "feature-flags",
+      "Feature Flags",
+      "Turn parts of a page on and off.",
+    ],
+    [
+      "valid-brackets",
+      "Valid Brackets",
+      "Check that every bracket is closed in order.",
+    ],
+    [
+      "top-words",
+      "Top Words",
+      "Count the most used words in a text.",
+    ],
+    [
+      "longest-unique-text",
+      "Longest Unique Text",
+      "Find the longest part without a repeated character.",
+    ],
   ],
   Games: [
     ["memory-game", "Memory Game", "Find every matching pair of cards."],

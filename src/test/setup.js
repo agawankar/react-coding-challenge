@@ -9,6 +9,12 @@ window.matchMedia = () => ({
   removeEventListener: () => {},
 })
 
+// jsdom has no layout, so nothing ever scrolls into view
+window.IntersectionObserver = class {
+  observe() {}
+  disconnect() {}
+}
+
 afterEach(() => {
   cleanup()
   localStorage.clear()

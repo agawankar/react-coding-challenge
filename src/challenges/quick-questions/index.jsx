@@ -14,11 +14,16 @@ const QuickQuestions = () => {
           </button>
         ))}
       </div>
-      {topics[topic].map(([question, answer]) => (
-        <details key={question} style={styles.question}>
-          <summary style={styles.summary}>{question}</summary>
-          <p style={styles.answer}>{answer}</p>
-        </details>
+      {/* Every topic is on the page, so search engines can read them all */}
+      {Object.entries(topics).map(([name, questions]) => (
+        <div key={name} hidden={name !== topic}>
+          {questions.map(([question, answer]) => (
+            <details key={question} style={styles.question}>
+              <summary style={styles.summary}>{question}</summary>
+              <p style={styles.answer}>{answer}</p>
+            </details>
+          ))}
+        </div>
       ))}
     </>
   )
