@@ -7,7 +7,7 @@ import SourceViewer from './SourceViewer'
 
 const TABS = ['Preview', 'Code']
 
-const ChallengeView = ({ slug, files }) => {
+const ChallengeView = ({ slug, files, credit }) => {
   const [tab, setTab] = useState('Preview')
 
   return (
@@ -18,6 +18,7 @@ const ChallengeView = ({ slug, files }) => {
             {name}
           </button>
         ))}
+        <span className="shell-credit">{credit}</span>
       </div>
       {/* Kept mounted so switching to Code does not reset the demo */}
       <div className="shell-preview" hidden={tab !== 'Preview'}>

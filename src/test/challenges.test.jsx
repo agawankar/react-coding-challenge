@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
@@ -48,13 +48,32 @@ describe('every challenge renders without errors', () => {
 })
 
 test.each(
-  challenges.filter(({ category }) => category === 'JavaScript Questions').map(({ slug }) => slug)
+  challenges
+    .filter(({ slug, category }) =>
+      ['HTML', 'JavaScript Questions'].includes(category) ||
+      // This topic also has React demos and theory, which have no checks
+      (category === 'Interview Practice' && existsSync(`src/challenges/${slug}/solution.js`))
+    )
+    .map(({ slug }) => slug)
 )('%s passes its own checks', async (slug) => {
   open(slug)
   const status = await screen.findByRole('status')
   const [, passed, total] = /^(\d+) of (\d+) checks passed/.exec(status.textContent)
   expect(Number(total)).toBeGreaterThan(2)
   expect(passed, document.body.textContent).toBe(total)
+})
+
+test('call stack steps end in the order the real code runs', async () => {
+  open('call-stack')
+  const next = screen.getByRole('button', { name: 'Next' })
+  while (!next.disabled) fireEvent.click(next)
+  const steps = [...screen.getByText('Console').nextSibling.children].map((item) => item.textContent)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Run the real code' }))
+  await vi.waitFor(() =>
+    expect(screen.getByTestId('real-output')).toHaveTextContent(steps.join(' → '))
+  )
+  expect(steps).toEqual(['start', 'hello', 'end', 'promise', 'timeout'])
 })
 
 describe('logic', () => {

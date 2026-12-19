@@ -77,6 +77,46 @@ body {
   color: var(--muted);
 }
 
+.shell-nav h2 button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: calc(100% + 20px);
+  margin: 0 -10px;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.shell-nav h2 button:hover {
+  background: var(--canvas);
+}
+
+.shell-nav h2 button.is-current {
+  color: var(--accent);
+}
+
+.shell-nav h2 button::after,
+.shell-home-group summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+
+.shell-nav h2 button[aria-expanded='true']::after,
+.shell-home-group[open] summary::after {
+  transform: rotate(45deg);
+}
+
 .shell-nav ul,
 .shell-home-group ul {
   margin: 0;
@@ -108,7 +148,7 @@ body {
   color: var(--muted);
 }
 
-.shell :is(a, button, input, pre):focus-visible {
+.shell :is(a, button, input, pre, summary):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
@@ -137,9 +177,34 @@ body {
   color: var(--muted);
 }
 
+.shell-home-group {
+  border-bottom: 1px solid var(--line);
+}
+
+.shell-home-group summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 4px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.shell-home-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.shell-home-group summary::after {
+  margin-left: auto;
+}
+
 .shell-home-group h2 {
-  margin: 28px 0 10px;
+  margin: 0;
   font-size: 18px;
+}
+
+.shell-home-group[open] ul {
+  padding-bottom: 20px;
 }
 
 .shell-home-group ul {
@@ -210,6 +275,14 @@ body {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
+}
+
+.shell-credit {
+  margin-left: auto;
+  align-self: center;
+  font-size: 13px;
+  color: var(--muted);
+  opacity: 0.7;
 }
 
 .shell-preview {

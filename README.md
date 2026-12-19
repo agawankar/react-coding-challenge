@@ -1,14 +1,30 @@
 # React Coding Challenge
 
-90 small React and JavaScript challenges with solutions, for practising the kind of problem asked in machine coding interviews. Choose one in the sidebar to try it, then open the Code tab to read how it works.
+117 small React, JavaScript and HTML challenges with solutions, for practising the kind of problem asked in machine coding interviews. Choose one in the sidebar to try it, then open the Code tab to read how it works.
 
-The challenges cover UI components, forms, data and lists, custom hooks, JavaScript questions, games and small apps. Each one is self-contained, uses plain inline styles and works offline.
+The challenges cover UI components, forms, data and lists, custom hooks, HTML, JavaScript questions, interview practice, games and small apps. Each one is self-contained and uses plain inline styles. Most work offline; the few that load live data are listed under [Free API](#free-api).
 
 ## Where the challenges come from
 
 The topics are common front-end interview exercises. Some were chosen because candidates mention them in public interview reports on sites such as Glassdoor, LinkedIn, Medium and Naukri. Those reports are personal accounts, not official question lists, and this project is not connected to any company.
 
 Only the topics come from there. The wording, solutions, sample data and this site were written with the help of AI tools. If you spot a mistake, please open an issue.
+
+## Free API
+
+Paginated List and Searchable List load their data from [DummyJSON](https://dummyjson.com), a free API with made-up data. It needs no account or key for these requests, but it does need an internet connection.
+
+The other challenges use sample data from this repository. To practise with a real request, these addresses are useful:
+
+| Data | Address |
+| --- | --- |
+| Users | `https://dummyjson.com/users?limit=10&skip=0` |
+| Todos | `https://dummyjson.com/todos?limit=10&skip=0` |
+| Comments | `https://dummyjson.com/comments?limit=5` |
+| Comments on a post | `https://dummyjson.com/posts/1/comments?limit=3` |
+| Product search | `https://dummyjson.com/products/search?q=phone` |
+
+`limit` sets how many items to return and `skip` how many to pass over, which is enough to build pagination. DummyJSON is a separate project and is not connected to this one.
 
 ## Run it
 
@@ -44,7 +60,7 @@ src/
 ## Add a challenge
 
 1. Create `src/challenges/<slug>/index.jsx` with a default export.
-2. Style it with a `styles` object at the bottom of the component. For a JavaScript question, put the answer in `solution.js` and pass a list of checks to `TestCases`.
+2. Style it with a `styles` object at the bottom of the component. For a JavaScript question, put the answer in `solution.js` and pass a list of checks to `TestCases`. For an HTML question, export the page as `html` from `solution.js` and use `HtmlQuestion`.
 3. Add it to the catalog in `src/challenges/registry.js`.
 
 The sidebar, home page, route and Code tab pick it up from there.
